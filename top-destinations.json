@@ -1,0 +1,64 @@
+[{
+    "id": "48104a42-2599-41c4-bfa4-03132687683b",
+    "title": "Himachal Pradesh",
+    "bestTimeToVisit": "March-June",
+    "highlights": ["Hills", "Trekking"],
+    "details": "Himachal Pradesh, nestled in the Himalayas, offers breathtaking landscapes, adventure activities, and serene hill stations. A perfect escape for nature lovers and adventure seekers.",
+    "image": "https://images.unsplash.com/photo-1597167231350-d057a45dc868?q=80&w=2164&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+}, {
+    "id": "7a5be4c5-aa6f-4ebd-a19e-56feefeb0c02",
+    "title": "Agra",
+    "bestTimeToVisit": "October-March",
+    "highlights": ["Historical Sites", "Culture"],
+    "details": "Agra, home to the iconic Taj Mahal, is a city steeped in Mughal history and architectural grandeur. Explore the Agra Fort, Fatehpur Sikri, and experience the legacy of the Mughal empire.",
+    "image": "https://plus.unsplash.com/premium_photo-1697729415277-4e362ae9513b?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+}, {
+    "id": "9cef5a5a-5ef4-4f05-bc3d-0c40454df547",
+    "title": "Kerala",
+    "bestTimeToVisit": "September-March",
+    "highlights": ["Backwaters", "Houseboats"],
+    "details": "Kerala, known as 'God's Own Country,' offers serene backwaters, lush greenery, and Ayurvedic treatments. It's a tranquil escape from the bustling city life.",
+    "image": "https://images.unsplash.com/photo-1491497895121-1334fc14d8c9?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+}, {
+    "id": "562b524c-1e1e-4d62-b56c-2e6dcf0742cd",
+    "title": "Goa",
+    "bestTimeToVisit": "October-March",
+    "highlights": ["Beaches", "Nightlife"],
+    "details": "Goa, India's smallest state, is known for its stunning beaches, vibrant nightlife, delicious seafood, and Portuguese-influenced architecture. It's a popular destination for both relaxation and adventure.",
+    "image": "https://plus.unsplash.com/premium_photo-1697729594707-0fc9e51c8eed?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+}, {
+    "id": "07cda1b9-dc4c-4925-80e8-ffc4abff04c1",
+    "title": "Tamil Nadu",
+    "bestTimeToVisit": "November-March",
+    "highlights": ["Temples", "Beaches"],
+    "details": "Tamil Nadu is famous for its ancient Dravidian temples, rich cultural heritage, and beautiful beaches. Explore the architectural wonders and spiritual traditions of South India.",
+    "image": "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+}, {
+    "id": "7a40fa1c-1a78-4998-8f17-eb3eec1baeea",
+    "title": "Uttarakhand",
+    "bestTimeToVisit": "March-June",
+    "highlights": ["Mountains", "Pilgrimage"],
+    "details": "Uttarakhand, also known as the 'Land of Gods', is famous for its snow-capped mountains, pilgrimage sites, and adventure activities. Visit Rishikesh, the 'Yoga Capital of the World', or explore the Char Dham pilgrimage circuit.",
+    "image": "https://images.unsplash.com/photo-1588305665522-1c6af1f69b09?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+}, {
+    "id": "63360954-aff5-44c1-bfac-10f003af72ef",
+    "title": "Delhi",
+    "bestTimeToVisit": "October-March",
+    "highlights": ["Historical Sites", "Food"],
+    "details": "Delhi, the capital of India, is a vibrant metropolis with a rich history, diverse culture, and delicious food. Explore historical monuments like the Red Fort and Qutub Minar, sample street food, and experience the bustling markets.",
+    "image": "https://plus.unsplash.com/premium_photo-1661919589683-f11880119fb7?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+}, {
+    "id": "159b8f24-44c2-4b13-93d5-9b85d2727f00",
+    "title": "Mumbai",
+    "bestTimeToVisit": "October-February",
+    "highlights": ["Bollywood", "Marine Drive"],
+    "details": "Mumbai, the 'City of Dreams,' is a bustling metropolis with a vibrant Bollywood scene and iconic landmarks. Experience the energy and dynamism of India's financial capital.",
+    "image": "https://images.unsplash.com/photo-1562979314-bee7453e911c?q=80&w=1548&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+}, {
+    "id": "22c61f42-8e33-4085-bbe2-54bf0d0d7a9c",
+    "title": "Rajasthan",
+    "bestTimeToVisit": "October-March",
+    "highlights": ["Historical Sites", "Culture"],
+    "details": "Rajasthan, the 'Land of Kings,' boasts majestic forts, opulent palaces, colorful cities, and a rich cultural heritage. Explore the Thar Desert, experience traditional Rajasthani hospitality, and witness the vibrant festivals.",
+    "image": "https://plus.unsplash.com/premium_photo-1661962388409-eb7a041606fb?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+}]

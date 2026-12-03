@@ -31,14 +31,13 @@ const BasicDetails = ({ errors }: any) => {
     dispatch(updateBasicDetails({ [field]: value }));
   };
 
-
-
   /* =======================
      AI POPULAR DESTINATIONS
   ======================= */
-  const { data: destinations = [] } = useQuery({
+  const { data: popularDestinations } = useQuery({
     queryKey: ["popular-destinations"],
-    queryFn: () => apiClient("/api/ai/popular-destinations"),
+    queryFn: () =>
+      apiClient<{ destinations: string[] }>("/api/ai/popular-destinations"),
     staleTime: 1000 * 60 * 60 * 24, // 24h
   });
 
@@ -82,7 +81,9 @@ const BasicDetails = ({ errors }: any) => {
               error={!!errors?.destination}
               helperText={errors?.destination?._errors?.[0]}
               sx={inputStyle}
-              startAdornment={<LocationOnIcon sx={{ mr: 1, color: "#FF7A00" }} />}
+              startAdornment={
+                <LocationOnIcon sx={{ mr: 1, color: "#FF7A00" }} />
+              }
             />
           </Grid>
 
@@ -106,7 +107,7 @@ const BasicDetails = ({ errors }: any) => {
               </Box>
 
               <Box display="flex" flexWrap="wrap" gap={1}>
-                {destinations?.destinations?.map((place: string) => (
+                {popularDestinations?.destinations.map((place) => (
                   <motion.div
                     key={place}
                     whileHover={{ scale: 1.08 }}

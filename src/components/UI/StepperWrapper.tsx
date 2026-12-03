@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "../../redux/store";
-import { Box, Button, Step, StepLabel, Stepper } from "@mui/material";
+import { Alert, Box, Button, Step, StepLabel, Stepper } from "@mui/material";
 import { useMutation } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
 
 import { basicDetailsSchema } from "../../schemas/basicDetails..schema";
 import { preferencesSchema } from "../../schemas/preferences.schema";
@@ -12,25 +13,16 @@ import BasicDetails from "../StepperForms/BasicDetails";
 import InterestAndVibes from "../StepperForms/InterestAndVibes";
 import SetBudget from "../StepperForms/SetBudget";
 import ReviewDetails from "../StepperForms/ReviewDetails";
-
-export interface CreateTripPayload {
-  destination: string;
-  startDate: string;
-  endDate: string;
-  travelers: number;
-  tripType: "solo" | "couple" | "family" | "group";
-  budget?: number;
-  interests: string[];
-  vibe: string;
-}
+import type { CreateTripPayload, TripResponse } from "../../types/trip.types";
 
 const createTrip = (payload: CreateTripPayload) =>
-  apiClient("/api/trips", {
+  apiClient<TripResponse>("/api/trips", {
     method: "POST",
     body: JSON.stringify(payload),
   });
 
 const StepperWrapper = () => {
+  const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState(0);
   const [errors, setErrors] = useState<any>(null);
 
@@ -95,12 +87,8 @@ const StepperWrapper = () => {
   ======================= */
   const mutation = useMutation({
     mutationFn: createTrip,
-    onSuccess: (data: any) => {
-      console.log("Trip Created:", data);
-      // TODO: navigate(`/trip/${data.tripId}`);
-    },
-    onError: (error) => {
-      console.error("Error:", error);
+    onSuccess: (data: TripResponse) => {
+      navigate(`/trips/${data.trip.id}`);
     },
   });
 
@@ -165,6 +153,14 @@ const StepperWrapper = () => {
 
       {/* Step Content */}
       <Box sx={{ mt: 4 }}>{currentStep.component}</Box>
+
+      {mutation.isError && (
+        <Alert severity="error" sx={{ mt: 3 }}>
+          {mutation.error instanceof Error
+            ? mutation.error.message
+            : "Unable to save your trip. Please try again."}
+        </Alert>
+      )}
 
       {/* Navigation Buttons */}
       <Box sx={{ mt: 4, display: "flex", justifyContent: "space-between" }}>

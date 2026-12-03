@@ -8,24 +8,15 @@ import { useEffect, useState } from "react";
 import { auth } from "../config/Firebase/firebase";
 import { onAuthStateChanged } from "firebase/auth";
 import { useDispatch } from 'react-redux';
-import { setUserDetails } from "../redux/userSlice";
-
-interface SanitizedUser {
-  uid: string;
-  name?: string | null;
-  email: string | null;
-  displayName: string | null;
-  photoURL: string | null;
-  emailVerified: boolean;
-}
+import { setUserDetails, type UserDetails } from "../redux/userSlice";
 
 const useAuth = () => {
-  const [user, setUser] = useState<SanitizedUser | null>(null);
+  const [user, setUser] = useState<UserDetails | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const dispatch = useDispatch();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (!currentUser) {
         setUser(null);
         dispatch(setUserDetails([]));

@@ -2,9 +2,11 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface UserDetails {
     uid: string;
-    name: string;
-    email: string;
-    displayName?: string | null;
+    name: string | null;
+    email: string | null;
+    displayName: string | null;
+    photoURL: string | null;
+    emailVerified: boolean;
 }
 
 export interface UserState {

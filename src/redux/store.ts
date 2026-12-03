@@ -1,11 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
-import destinationReducer from "./destinationSlice";
 import userReducer from "./userSlice";
 import stepperFormReducer from './stepperFormSlice';
 
 export const store = configureStore({
     reducer: {
-      destinations: destinationReducer,
       user: userReducer,
       stepperFormData: stepperFormReducer
     }

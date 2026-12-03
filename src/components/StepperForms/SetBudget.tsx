@@ -30,7 +30,7 @@ const SetBudget = () => {
     ...form.preferences,
   };
   const getSmartBudget = (payload: any) => {
-    return apiClient("/api/ai/set-budget", {
+    return apiClient<{ estimatedBudget: number }>("/api/ai/set-budget", {
       method: "POST",
       body: JSON.stringify(payload),
     });
@@ -135,7 +135,9 @@ const SetBudget = () => {
                 },
               }}
             >
-              {budgetMutation.isPending ? "Calculating..." : "Suggest Smart Budget"}
+              {budgetMutation.isPending
+                ? "Calculating..."
+                : "Suggest Smart Budget"}
             </Button>
           </motion.div>
         </Box>

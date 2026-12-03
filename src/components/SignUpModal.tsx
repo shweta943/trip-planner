@@ -34,7 +34,7 @@ interface TabPanelProps {
     value: number;
 }
 
-const SignUpModal = ({ open, onFormClose, showSnackbar }) => {
+const SignUpModal = ({ open, onFormClose, showSnackbar }: SignUpModalProps) => {
 
     // const [isSignUp, setIsSignUp] = useState(false);
     const [tabVal, setTabVal] = useState<number>(0);
@@ -87,10 +87,12 @@ const SignUpModal = ({ open, onFormClose, showSnackbar }) => {
         try {
             await signIn(loginEmail, loginPassword);
             onFormClose();
-        } catch (error) {
+        } catch (error: unknown) {
             console.error(error);
-            const err = error as Error;
-            showSnackbar(err.message || 'Login failed', 'error');
+            showSnackbar(
+                error instanceof Error ? error.message : 'Login failed',
+                'error',
+            );
         }
     };
 
@@ -138,9 +140,12 @@ const SignUpModal = ({ open, onFormClose, showSnackbar }) => {
             onFormClose();
 
             // setLoginForm(false);
-        } catch (error) {
+        } catch (error: unknown) {
             console.error(error);
-            showSnackbar(error.message, 'error');
+            showSnackbar(
+                error instanceof Error ? error.message : 'Sign up failed',
+                'error',
+            );
         }
     };
 

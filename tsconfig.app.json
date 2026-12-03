@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "strict": true,
     "composite": true,
     "jsx": "react-jsx",
     "target": "ES2020",

@@ -1,9 +1,14 @@
 import { Navigate, Outlet } from "react-router-dom";
-import useAuth from "../../hooks/useAuth";
+import LoaderAnimation from "../UI/LoaderAnimation";
 
-const PrivateRoute = () => {
-    const { loading, user } = useAuth();
-    return user ? <Outlet /> : <Navigate to="/" replace />;
+interface PrivateRouteProps {
+  loading: boolean;
+  user: { uid: string } | null;
+}
+
+const PrivateRoute = ({ loading, user }: PrivateRouteProps) => {
+  if (loading) return <LoaderAnimation />;
+  return user ? <Outlet /> : <Navigate to="/" replace />;
 };
 
 export default PrivateRoute;

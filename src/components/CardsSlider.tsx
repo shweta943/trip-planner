@@ -10,14 +10,22 @@ import {
   Box,
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { apiClient } from "../config/backendAPI/apiClient";
 import { styled } from "@mui/material/styles";
+import topDestinations from "../../top-destinations.json";
 
 type SnackbarSeverity = "success" | "error" | "info" | "warning";
 
 interface CardsSliderProps {
   showSnackbar: (message: string, severity: SnackbarSeverity) => void;
+}
+
+interface TopDestination {
+  id: string;
+  title: string;
+  image: string;
+  highlights?: string[];
+  details?: string;
+  bestTimeToVisit?: string;
 }
 
 const CardsSlider = ({ showSnackbar }: CardsSliderProps) => {
@@ -75,34 +83,14 @@ const CardsSlider = ({ showSnackbar }: CardsSliderProps) => {
       boxShadow: "0px 20px 40px rgba(0,0,0,0.25)",
     },
   }));
-  const {
-    data: cardsDest = [],
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["top-destinations"],
-    queryFn: async () => {
-      const response = await apiClient("/api/fs/top-destinations");
-      return response;
-    },
-  });
-
-  if (isLoading) {
-    return <Box className="p-6 text-center">Loading destinations...</Box>;
-  }
-
-  if (error) {
-    return <Box className="p-6 text-center">Failed to load destinations</Box>;
-  }
-
   return (
     <Box className="w-full px-4 sm:px-8 lg:px-16 py-10">
       <h2 className="text-2xl sm:text-3xl font-bold mb-6 text-center text-gray-800">
-        Top Travel Picks of 2026
+        Top Travel Picks of {new Date().getFullYear()}
       </h2>
 
       <StyledSlider {...settings}>
-        {cardsDest.map((item: any) => (
+        {topDestinations.map((item: TopDestination) => (
           <Card
             key={item.id}
             className="rounded-3xl shadow-lg shadow-cyan-500/50 flex flex-col relative group py-2 px-3 m-3 cursor-pointer"

@@ -3,10 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "build": "tsc && vite build",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "dev:all": "node scripts/dev-all.mjs",
+    "dev:all:atlas": "node scripts/dev-all.mjs --atlas",
+    "build": "tsc -p tsconfig.app.json --noEmit && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
